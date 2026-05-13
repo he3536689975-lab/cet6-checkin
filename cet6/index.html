@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>六级听力阅读冲刺打卡</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">CET-6 2026-06-13 15:00-17:25</p>
+        <h1>六级听力阅读冲刺打卡</h1>
+      </div>
+      <div class="header-metrics" aria-label="计划概览">
+        <div>
+          <span id="daysLeft">31</span>
+          <small>距考试天数</small>
+        </div>
+        <div>
+          <span id="completionRate">0%</span>
+          <small>完成率</small>
+        </div>
+        <div>
+          <span id="avgAccuracy">--</span>
+          <small>双项均值</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel today-panel" aria-labelledby="todayTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2 id="todayTitle">今日任务</h2>
+          </div>
+          <button id="useTodayBtn" type="button" class="icon-button" title="填入今天">今</button>
+        </div>
+        <div class="task-card">
+          <p id="phaseLabel" class="phase-label">诊断和建节奏</p>
+          <h3 id="dayTitle">第 1 天</h3>
+          <p id="dayFocus">做近年六级真题听力和阅读，记录当前正确率。</p>
+          <div class="routine-grid">
+            <span>听力 35 分钟</span>
+            <span>阅读 35 分钟</span>
+            <span>复盘 15 分钟</span>
+            <span>词汇 5 分钟</span>
+          </div>
+        </div>
+        <div class="tomorrow-box">
+          <span>明日复盘</span>
+          <p id="tomorrowHint">保存今天记录后，这里会显示明天要回看的内容。</p>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Check-in</p>
+            <h2 id="formTitle">每日记录</h2>
+          </div>
+          <button id="clearFormBtn" type="button" class="ghost-button">清空</button>
+        </div>
+        <form id="checkinForm">
+          <div class="form-grid">
+            <label>
+              日期
+              <input id="dateInput" name="date" type="date" required />
+            </label>
+            <label>
+              是否完成 90 分钟
+              <select id="completedInput" name="completed">
+                <option value="yes">完成</option>
+                <option value="partial">部分完成</option>
+                <option value="no">未完成</option>
+              </select>
+            </label>
+            <label>
+              听力材料/年份
+              <input id="listeningMaterialInput" name="listeningMaterial" type="text" placeholder="例：2024.12 第一套 长对话/讲座" />
+            </label>
+            <label>
+              听力正确率
+              <input id="listeningAccuracyInput" name="listeningAccuracy" type="number" min="0" max="100" step="1" placeholder="0-100" />
+            </label>
+            <label>
+              阅读材料/年份
+              <input id="readingMaterialInput" name="readingMaterial" type="text" placeholder="例：2023.06 第二套 长篇匹配/仔细阅读" />
+            </label>
+            <label>
+              阅读正确率
+              <input id="readingAccuracyInput" name="readingAccuracy" type="number" min="0" max="100" step="1" placeholder="0-100" />
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>今日错因标签</legend>
+            <div id="reasonTags" class="tag-grid"></div>
+          </fieldset>
+
+          <label class="wide-label">
+            明日复盘内容
+            <textarea id="reviewInput" name="review" rows="4" placeholder="例：重听讲座第 2 题；回看仔细阅读 B 篇定位句和长难句。"></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary-button">保存记录</button>
+            <button id="exportBtn" type="button" class="secondary-button">导出 CSV</button>
+            <label class="import-button">
+              导入 CSV
+              <input id="importInput" type="file" accept=".csv,text/csv" />
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel stats-panel" aria-labelledby="statsTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Stats</p>
+            <h2 id="statsTitle">趋势统计</h2>
+          </div>
+          <button id="resetBtn" type="button" class="danger-button">重置数据</button>
+        </div>
+        <div class="stats-grid">
+          <div>
+            <strong id="listeningAvg">--</strong>
+            <span>听力均值</span>
+          </div>
+          <div>
+            <strong id="readingAvg">--</strong>
+            <span>阅读均值</span>
+          </div>
+          <div>
+            <strong id="streakCount">0</strong>
+            <span>连续完成</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="accuracyChart" viewBox="0 0 640 260" role="img" aria-label="听力和阅读正确率趋势"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="legend-listening"></i>听力</span>
+          <span><i class="legend-reading"></i>阅读</span>
+        </div>
+      </section>
+
+      <section class="panel weakness-panel" aria-labelledby="weaknessTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Diagnosis</p>
+            <h2 id="weaknessTitle">最近 7 天弱点</h2>
+          </div>
+          <span id="weaknessRange" class="range-pill">--</span>
+        </div>
+        <div id="weaknessList" class="weakness-list"></div>
+      </section>
+
+      <section class="panel vocab-panel" aria-labelledby="vocabTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Vocabulary</p>
+            <h2 id="vocabTitle">真题单词本</h2>
+          </div>
+          <div class="vocab-summary">
+            <strong id="vocabDueCount">0</strong>
+            <span>待复习</span>
+          </div>
+        </div>
+        <form id="vocabForm" class="vocab-form">
+          <div class="form-grid">
+            <label>
+              生词
+              <input id="vocabWordInput" name="word" type="text" placeholder="例：alternative" required />
+            </label>
+            <label>
+              释义
+              <input id="vocabMeaningInput" name="meaning" type="text" placeholder="例：可替代的；替代方案" />
+            </label>
+            <label>
+              来源材料
+            <input id="vocabSourceInput" name="source" type="text" placeholder="例：2024.12 六级第一套 阅读 B 篇" />
+            </label>
+            <label>
+              复习状态
+              <select id="vocabStatusInput" name="status">
+                <option value="新词">新词</option>
+                <option value="复习中">复习中</option>
+                <option value="已掌握">已掌握</option>
+              </select>
+            </label>
+          </div>
+          <label class="wide-label">
+            例句/备注
+            <textarea id="vocabNoteInput" name="note" rows="3" placeholder="写下真题原句、搭配或容易混淆的点。"></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit" class="primary-button">保存单词</button>
+            <button id="clearVocabFormBtn" type="button" class="ghost-button">清空单词</button>
+            <button id="exportVocabBtn" type="button" class="secondary-button">导出单词 CSV</button>
+          </div>
+        </form>
+        <div class="table-wrap compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>单词</th>
+                <th>释义</th>
+                <th>来源</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="vocabBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel plan-panel" aria-labelledby="planTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">31 Days</p>
+            <h2 id="planTitle">冲刺日历</h2>
+          </div>
+        </div>
+        <div id="planList" class="plan-list"></div>
+      </section>
+
+      <section class="panel records-panel" aria-labelledby="recordsTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h2 id="recordsTitle">历史记录</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>听力</th>
+                <th>阅读</th>
+                <th>错因</th>
+                <th>完成</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

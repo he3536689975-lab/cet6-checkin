@@ -6,7 +6,20 @@
     <title>六级听力阅读冲刺打卡</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="access-locked">
+    <section id="accessGate" class="access-gate" aria-labelledby="accessGateTitle">
+      <form id="accessGateForm" class="access-card">
+        <p class="eyebrow">Verification</p>
+        <h2 id="accessGateTitle">What's your name?</h2>
+        <label>
+          Answer
+          <input id="accessGateInput" type="text" autocomplete="name" required />
+        </label>
+        <button type="submit" class="primary-button">进入</button>
+      </form>
+    </section>
+
+    <div id="appShell" class="app-shell" aria-hidden="true">
     <header class="app-header">
       <div>
         <p class="eyebrow">CET-6 2026-06-13 15:00-17:25</p>
@@ -251,7 +264,10 @@
         </div>
       </section>
     </main>
+    </div>
 
+    <script src="access-config.js"></script>
+    <script src="access-gate.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

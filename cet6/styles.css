@@ -27,6 +27,43 @@ body {
   letter-spacing: 0;
 }
 
+.app-shell {
+  min-height: 100vh;
+}
+
+.access-locked .app-shell {
+  display: none;
+}
+
+.access-unlocked .access-gate {
+  display: none;
+}
+
+.access-gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 18px;
+  background: var(--bg);
+}
+
+.access-card {
+  display: grid;
+  width: min(420px, 100%);
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.access-card h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
 button,
 input,
 select,
